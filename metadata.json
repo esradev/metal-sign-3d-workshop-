@@ -1,0 +1,6 @@
+{
+  "name": "FORMWORK — 3D Polygonal Metal Furniture Configurator",
+  "description": "Interactive architectural 3D configurator for bespoke polygonal folded metal reception desks, retail counters, and sculptural tables.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

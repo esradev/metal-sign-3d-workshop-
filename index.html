@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Metal Sign — 3D Polygonal Metal Furniture Configurator</title>
+    <meta
+      name="description"
+      content="Interactive architectural 3D configurator for bespoke polygonal folded metal reception desks, retail counters, and sculptural tables by Metal Sign."
+    />
+    <meta property="og:title" content="Metal Sign — 3D Polygonal Metal Furniture Configurator" />
+    <meta
+      property="og:description"
+      content="Interactive architectural 3D configurator for bespoke polygonal folded metal reception desks, retail counters, and sculptural tables by Metal Sign."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('metal_sign_theme_v1') || 'dark';
+          var resolved =
+            saved === 'system'
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+              : saved === 'light'
+              ? 'light'
+              : 'dark';
+          var root = document.documentElement;
+          root.dataset.theme = resolved;
+          root.classList.toggle('dark', resolved === 'dark');
+          root.classList.toggle('light', resolved === 'light');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[var(--bg-app)] text-[var(--text-primary)] antialiased selection:bg-[var(--accent)]/30 selection:text-[var(--text-primary)]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
