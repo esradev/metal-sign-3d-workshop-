@@ -57,7 +57,7 @@ import {
   MaterialSpec,
   PanelOverride,
 } from '@/src/types/furniture';
-import { WorkspaceMode } from '@/src/types/configurator';
+import { AppMode, WorkspaceMode } from '@/src/types/configurator';
 import { createDefaultTechnicalDrawingSettings } from '@/src/lib/drawings/drawingEngine';
 import {
   DrawingTitleBlockConfig,
@@ -69,7 +69,18 @@ const STORAGE_KEY = 'formwork_saved_designs_v1';
 const LANG_STORAGE_KEY = 'metal_sign_language_v1';
 const THEME_STORAGE_KEY = 'metal_sign_theme_v1';
 const TOUCH_HINT_KEY = 'metal_sign_touch_hint_v1';
+const APP_MODE_STORAGE_KEY = 'metal_sign_app_mode_v1';
 const MAX_HISTORY = 40;
+
+function loadInitialAppMode(): AppMode {
+  try {
+    const raw = localStorage.getItem(APP_MODE_STORAGE_KEY);
+    if (raw === 'public' || raw === 'admin') return raw;
+  } catch {
+    // Ignore storage access errors
+  }
+  return 'public';
+}
 
 function loadTouchHintDismissed(): boolean {
   try {
@@ -157,6 +168,7 @@ interface ConfiguratorState {
   future: FurnitureConfig[];
 
   // Viewport & Inspector UI State
+  appMode: AppMode;
   language: AppLanguage;
   themeMode: ThemeMode;
   resolvedTheme: ResolvedTheme;
@@ -355,7 +367,8 @@ interface ConfiguratorState {
   removeEnvironmentObject: (id: string) => void;
   selectEnvironmentObject: (id: string | null) => void;
 
-  // Technical Drawing Actions
+  // Technical Drawing & App Mode Actions
+  setAppMode: (mode: AppMode) => void;
   setWorkspaceMode: (mode: WorkspaceMode) => void;
   updateTechnicalDrawing: (
     updater: (draft: TechnicalDrawingSettings) => TechnicalDrawingSettings
@@ -448,6 +461,7 @@ export const useConfiguratorStore = create<ConfiguratorState>((set, get) => ({
   environment: cloneEnvironmentConfig(STUDIO_DEFAULT_ENVIRONMENT),
   selectedEnvObjectId: null,
 
+  appMode: loadInitialAppMode(),
   workspaceMode: '3d-studio',
   technicalDrawing: createDefaultTechnicalDrawingSettings(initialConfig.projectName),
 
@@ -1154,6 +1168,27 @@ export const useConfiguratorStore = create<ConfiguratorState>((set, get) => ({
   },
 
   selectEnvironmentObject: (id) => set({ selectedEnvObjectId: id }),
+
+  setAppMode: (appMode) => {
+    try {
+      localStorage.setItem(APP_MODE_STORAGE_KEY, appMode);
+    } catch {
+      // Ignore storage access errors
+    }
+    if (appMode === 'public') {
+      set({
+        appMode,
+        workspaceMode: '3d-studio',
+        selectedPart: null,
+        brandingEditMode: false,
+        brandingSurfacePickMode: false,
+        selectedEnvObjectId: null,
+        explodedView: 0,
+      });
+    } else {
+      set({ appMode });
+    }
+  },
 
   setWorkspaceMode: (workspaceMode) => set({ workspaceMode }),
 

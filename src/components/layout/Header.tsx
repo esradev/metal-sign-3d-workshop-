@@ -5,6 +5,7 @@ import {
   Check,
   ChevronDown,
   Download,
+  Eye,
   FileText,
   Globe,
   Monitor,
@@ -41,6 +42,7 @@ export function Header() {
 
   const setProjectName = useConfiguratorStore((s) => s.setProjectName);
   const setThemeMode = useConfiguratorStore((s) => s.setThemeMode);
+  const setAppMode = useConfiguratorStore((s) => s.setAppMode);
   const setWorkspaceMode = useConfiguratorStore((s) => s.setWorkspaceMode);
   const undo = useConfiguratorStore((s) => s.undo);
   const redo = useConfiguratorStore((s) => s.redo);
@@ -346,8 +348,19 @@ export function Header() {
                 </div>
               </div>
 
-              {/* Export + Request Quote */}
+              {/* Public View + Export + Request Quote */}
               <div className="pt-1 border-t border-[var(--border-default)] space-y-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMoreMenuOpen(false);
+                    setAppMode('public');
+                  }}
+                  className="w-full flex items-center justify-center gap-1.5 py-2 text-xs font-medium rounded border border-[var(--border-default)] bg-[var(--bg-secondary)] text-[var(--text-primary)]"
+                >
+                  <Eye className="w-3.5 h-3.5 text-[var(--accent)]" />
+                  <span>{t.header.publicView}</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => {
@@ -378,6 +391,17 @@ export function Header() {
 
       {/* Tablet & Desktop Zone 2: Workspace Mode Switcher, Theme, Language, History & Actions */}
       <div className="hidden md:flex items-center gap-1.5 lg:gap-2 shrink-0">
+        {/* Return to Simplified Public View */}
+        <button
+          type="button"
+          onClick={() => setAppMode('public')}
+          title={t.header.publicView}
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] border border-[var(--border-default)] bg-[var(--bg-secondary)] hover:border-[var(--accent-border)] rounded transition-colors whitespace-nowrap shrink-0"
+        >
+          <Eye className="w-3.5 h-3.5 text-[var(--accent)]" />
+          <span className="hidden xl:inline">{t.header.publicView}</span>
+        </button>
+
         {/* Workspace Switcher: 3D Studio | Technical Drawings */}
         <div
           role="group"

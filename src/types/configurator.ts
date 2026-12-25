@@ -3,6 +3,7 @@ import { FurnitureComponentId, FurnitureConfig } from './furniture';
 import { TechnicalDrawingSettings } from './technicalDrawing';
 
 export type WorkspaceMode = '3d-studio' | 'technical-drawings';
+export type AppMode = 'public' | 'admin';
 
 export type AppLanguage = 'en' | 'fa' | 'ar';
 export type ThemeMode = 'light' | 'dark' | 'system';

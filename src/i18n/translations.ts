@@ -61,6 +61,8 @@ export interface TranslationSchema {
     workspaceDrawings: string;
     workspace3DShort: string;
     workspaceDrawingsShort: string;
+    publicView: string;
+    adminStudio: string;
   };
   workspace: {
     collapseConfig: string;
@@ -746,6 +748,52 @@ export interface TranslationSchema {
       noBranding: string;
     };
   };
+  publicView: {
+    tabs: {
+      models: string;
+      size: string;
+      scene: string;
+      light: string;
+    };
+    modelsTitle: string;
+    sizeTitle: string;
+    resetSize: string;
+    unitLabel: string;
+    personTitle: string;
+    showPerson: string;
+    personType: string;
+    personMale: string;
+    personFemale: string;
+    personSeated: string;
+    personPosition: string;
+    posLeft: string;
+    posFront: string;
+    posRight: string;
+    posBehind: string;
+    personHeight: string;
+    roomTitle: string;
+    simpleStudio: string;
+    roomAll: string;
+    roomOffice: string;
+    roomRetail: string;
+    studioMoodTitle: string;
+    darkGallery: string;
+    warmShowroom: string;
+    roomLightTitle: string;
+    roomBrightness: string;
+    counterLedTitle: string;
+    counterLedToggle: string;
+    ledBrightness: string;
+    orbitHint: string;
+    resetView: string;
+    view3D: string;
+    viewFront: string;
+    viewSide: string;
+    showRuler: string;
+    openControls: string;
+    closeControls: string;
+    showingModels: string;
+  };
 }
 
 const EN: TranslationSchema = {
@@ -772,6 +820,8 @@ const EN: TranslationSchema = {
     workspaceDrawings: 'Technical Drawings',
     workspace3DShort: '3D',
     workspaceDrawingsShort: 'CAD',
+    publicView: 'Public View',
+    adminStudio: 'Admin Studio',
   },
   workspace: {
     collapseConfig: 'Collapse Configuration',
@@ -1790,6 +1840,52 @@ const EN: TranslationSchema = {
       noBranding: 'No custom branding elements configured.',
     },
   },
+  publicView: {
+    tabs: {
+      models: 'Models',
+      size: 'Size',
+      scene: 'Room',
+      light: 'Light',
+    },
+    modelsTitle: 'Browse Models',
+    sizeTitle: 'Resize Counter',
+    resetSize: 'Reset size',
+    unitLabel: 'Unit',
+    personTitle: 'Person Scale',
+    showPerson: 'Add person',
+    personType: 'Person',
+    personMale: 'Male',
+    personFemale: 'Female',
+    personSeated: 'Seated',
+    personPosition: 'Position',
+    posLeft: 'Left',
+    posFront: 'Front',
+    posRight: 'Right',
+    posBehind: 'Behind',
+    personHeight: 'Height',
+    roomTitle: 'Room Preview',
+    simpleStudio: 'Plain Studio',
+    roomAll: 'All Rooms',
+    roomOffice: 'Office',
+    roomRetail: 'Retail',
+    studioMoodTitle: 'Studio Lighting',
+    darkGallery: 'Dark Gallery',
+    warmShowroom: 'Warm Showroom',
+    roomLightTitle: 'Room Lighting',
+    roomBrightness: 'Brightness',
+    counterLedTitle: 'Counter Light',
+    counterLedToggle: 'Integrated LED',
+    ledBrightness: 'LED Brightness',
+    orbitHint: 'Drag to rotate · Scroll to zoom',
+    resetView: 'Reset View',
+    view3D: '3D',
+    viewFront: 'Front',
+    viewSide: 'Side',
+    showRuler: 'Dimensions',
+    openControls: 'Customize',
+    closeControls: 'Done',
+    showingModels: '{shown} models',
+  },
 };
 
 const FA: TranslationSchema = {
@@ -1816,6 +1912,8 @@ const FA: TranslationSchema = {
     workspaceDrawings: 'نقشه‌های فنی و ساخت',
     workspace3DShort: '۳D',
     workspaceDrawingsShort: 'نقشه فنی',
+    publicView: 'نمای عمومی',
+    adminStudio: 'پنل مدیریت',
   },
   workspace: {
     collapseConfig: 'بستن پنل تنظیمات',
@@ -2833,6 +2931,52 @@ const FA: TranslationSchema = {
       noBranding: 'هیچ لوگوی سفارشی تعریف نشده است.',
     },
   },
+  publicView: {
+    tabs: {
+      models: 'مدل‌ها',
+      size: 'ابعاد',
+      scene: 'اتاق و فرد',
+      light: 'نور',
+    },
+    modelsTitle: 'انتخاب مدل کانتر',
+    sizeTitle: 'تغییر اندازه کانتر',
+    resetSize: 'اندازه پیش‌فرض',
+    unitLabel: 'واحد',
+    personTitle: 'افزودن شخص',
+    showPerson: 'نمایش شخص',
+    personType: 'نوع مدل',
+    personMale: 'آقا',
+    personFemale: 'خانم',
+    personSeated: 'نشسته',
+    personPosition: 'موقعیت',
+    posLeft: 'چپ',
+    posFront: 'جلو',
+    posRight: 'راست',
+    posBehind: 'پشت',
+    personHeight: 'قد',
+    roomTitle: 'محیط اتاق',
+    simpleStudio: 'استودیوی ساده',
+    roomAll: 'همه اتاق‌ها',
+    roomOffice: 'اداری',
+    roomRetail: 'فروشگاهی',
+    studioMoodTitle: 'نور استودیو',
+    darkGallery: 'گالری تیره',
+    warmShowroom: 'شوروم گرم',
+    roomLightTitle: 'نورپردازی اتاق',
+    roomBrightness: 'روشنایی',
+    counterLedTitle: 'نور مخفی کانتر',
+    counterLedToggle: 'نور LED داخلی',
+    ledBrightness: 'شدت نور LED',
+    orbitHint: 'برای چرخش بکشید · اسکرول برای بزرگ‌نمایی',
+    resetView: 'بازنشانی نما',
+    view3D: 'سه‌بعدی',
+    viewFront: 'رو‌به‌رو',
+    viewSide: 'کناری',
+    showRuler: 'اندازه‌ها',
+    openControls: 'تنظیمات',
+    closeControls: 'بستن',
+    showingModels: '{shown} مدل',
+  },
 };
 
 const AR: TranslationSchema = {
@@ -2859,6 +3003,8 @@ const AR: TranslationSchema = {
     workspaceDrawings: 'الرسومات الهندسية',
     workspace3DShort: '3D',
     workspaceDrawingsShort: 'CAD',
+    publicView: 'العرض العام',
+    adminStudio: 'لوحة التحكم',
   },
   workspace: {
     collapseConfig: 'طي لوحة الإعدادات',
@@ -3875,6 +4021,52 @@ const AR: TranslationSchema = {
       brandingTitle: 'جدول الشعارات واللافتات',
       noBranding: 'لم يتم تكوين عناصر شعارات مخصصة.',
     },
+  },
+  publicView: {
+    tabs: {
+      models: 'النماذج',
+      size: 'الأبعاد',
+      scene: 'الغرفة',
+      light: 'الإضاءة',
+    },
+    modelsTitle: 'تصفح النماذج',
+    sizeTitle: 'تغيير مقاس الكاونتر',
+    resetSize: 'إعادة المقاس',
+    unitLabel: 'الوحدة',
+    personTitle: 'إضافة شخص',
+    showPerson: 'إظهار الشخص',
+    personType: 'النوع',
+    personMale: 'رجل',
+    personFemale: 'امرأة',
+    personSeated: 'جالس',
+    personPosition: 'الموقع',
+    posLeft: 'يسار',
+    posFront: 'أمام',
+    posRight: 'يمين',
+    posBehind: 'خلف',
+    personHeight: 'الطول',
+    roomTitle: 'معاينة الغرفة',
+    simpleStudio: 'استوديو بسيط',
+    roomAll: 'كل الغرف',
+    roomOffice: 'مكاتب',
+    roomRetail: 'متاجر',
+    studioMoodTitle: 'إضاءة الاستوديو',
+    darkGallery: 'معرض داكن',
+    warmShowroom: 'صالة دافئة',
+    roomLightTitle: 'إضاءة الغرفة',
+    roomBrightness: 'السطوع',
+    counterLedTitle: 'إضاءة الكاونتر',
+    counterLedToggle: 'شريط LED مدمج',
+    ledBrightness: 'شدة إضاءة LED',
+    orbitHint: 'اسحب للتدوير · مرّر للتكبير',
+    resetView: 'إعادة المنظور',
+    view3D: 'ثلاثي',
+    viewFront: 'أمامي',
+    viewSide: 'جانبي',
+    showRuler: 'الأبعاد',
+    openControls: 'تخصيص',
+    closeControls: 'تم',
+    showingModels: '{shown} نموذج',
   },
 };
 
