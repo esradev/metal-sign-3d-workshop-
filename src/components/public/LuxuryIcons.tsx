@@ -254,3 +254,18 @@ export function StepChevronIcon({
     </svg>
   );
 }
+
+/** Refined compass / guided walkthrough emblem */
+export function TourGuideIcon(props: IconProps) {
+  return (
+    <svg {...baseProps(props, 1.35)}>
+      <circle cx="12" cy="12" r="8.5" />
+      <polygon
+        points="15.2,8.8 13.4,13.4 8.8,15.2 10.6,10.6"
+        fill="currentColor"
+        fillOpacity="0.16"
+      />
+      <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}

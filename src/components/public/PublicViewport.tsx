@@ -107,6 +107,7 @@ export function PublicViewport({ panelOpen = true, onModelChange }: PublicViewpo
           panelOpen ? 'lg:end-[420px]' : 'lg:end-28'
         }`}
       >
+        <div data-tour="stage-title" className="inline-block max-w-full">
         <div className="flex items-center gap-2 text-[11px] font-medium tracking-[0.08em] text-[var(--text-secondary)]">
           <span className="font-mono-tabular text-[var(--accent)]">
             {presetMeta?.code ?? formattedIndex}
@@ -138,10 +139,12 @@ export function PublicViewport({ panelOpen = true, onModelChange }: PublicViewpo
             </span>
           )}
         </div>
+        </div>
       </div>
 
       {/* Floating Bottom Gallery Controls (Stepper + Camera Bar) */}
       <div
+        data-tour="camera-bar"
         className={`pointer-events-none absolute bottom-[4.75rem] lg:bottom-6 start-3 end-3 lg:start-7 z-10 flex flex-wrap items-center justify-center lg:justify-between gap-2.5 transition-all duration-200 ${
           panelOpen ? 'lg:end-[404px]' : 'lg:end-28'
         }`}

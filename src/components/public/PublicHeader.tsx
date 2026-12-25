@@ -11,6 +11,7 @@ import {
   MoonOutlineIcon,
   StudioModeIcon,
   SunOutlineIcon,
+  TourGuideIcon,
 } from './LuxuryIcons';
 
 const LANGUAGES: Array<{
@@ -35,11 +36,13 @@ const CATEGORY_FILTERS: PresetCategoryFilter[] = [
 interface PublicHeaderProps {
   activeCategory: PresetCategoryFilter;
   onSelectCategory: (cat: PresetCategoryFilter) => void;
+  onStartTour: () => void;
 }
 
 export function PublicHeader({
   activeCategory,
   onSelectCategory,
+  onStartTour,
 }: PublicHeaderProps) {
   const themeMode = useConfiguratorStore((s) => s.themeMode);
   const setThemeMode = useConfiguratorStore((s) => s.setThemeMode);
@@ -116,6 +119,7 @@ export function PublicHeader({
 
       {/* Zone 2: Minimal Editorial Category Navigation (Desktop) */}
       <nav
+        data-tour="categories"
         aria-label={t.publicView.modelsTitle}
         className="hidden lg:flex items-center gap-7 h-full"
       >
@@ -146,6 +150,17 @@ export function PublicHeader({
 
       {/* Zone 3: Minimal Utility Icons + Editorial Primary CTA */}
       <div className="hidden md:flex items-center gap-1.5 shrink-0">
+        <button
+          type="button"
+          onClick={onStartTour}
+          title={t.publicView.tourButton}
+          aria-label={t.publicView.tourButton}
+          className="inline-flex items-center gap-1.5 h-9 px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] hover:bg-[var(--bg-card-hover)]/70 rounded-full transition-colors whitespace-nowrap shrink-0"
+        >
+          <TourGuideIcon className="w-[18px] h-[18px]" />
+          <span className="hidden xl:inline">{t.publicView.tourButton}</span>
+        </button>
+
         <button
           type="button"
           onClick={cycleTheme}
@@ -225,6 +240,7 @@ export function PublicHeader({
 
         <button
           type="button"
+          data-tour="quote-cta"
           onClick={() => setQuoteModalOpen(true)}
           className="group inline-flex items-center gap-2 h-9 px-4 text-xs font-semibold tracking-[0.02em] bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] rounded-full transition-colors whitespace-nowrap shrink-0"
         >
@@ -237,6 +253,7 @@ export function PublicHeader({
       <div className="flex md:hidden items-center gap-2 shrink-0">
         <button
           type="button"
+          data-tour="quote-cta"
           onClick={() => setQuoteModalOpen(true)}
           className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] rounded-full transition-colors whitespace-nowrap shrink-0"
         >
@@ -311,7 +328,18 @@ export function PublicHeader({
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-[var(--border-glass)]">
+              <div className="pt-2 border-t border-[var(--border-glass)] space-y-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onStartTour();
+                  }}
+                  className="w-full flex items-center justify-center gap-2 py-2 text-xs font-medium rounded-lg border border-[var(--border-glass)] bg-[var(--bg-secondary)]/60 text-[var(--text-primary)]"
+                >
+                  <TourGuideIcon className="w-4 h-4 text-[var(--accent)]" />
+                  <span>{t.publicView.tourButton}</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => {

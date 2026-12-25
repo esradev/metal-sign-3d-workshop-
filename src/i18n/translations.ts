@@ -799,6 +799,14 @@ export interface TranslationSchema {
     showPanel: string;
     proportionGuide: string;
     atelierTagline: string;
+    tourButton: string;
+    tour: {
+      skip: string;
+      prev: string;
+      next: string;
+      finish: string;
+      steps: Array<{ title: string; description: string }>;
+    };
   };
 }
 
@@ -1897,6 +1905,55 @@ const EN: TranslationSchema = {
     showPanel: 'Expand panel',
     proportionGuide: 'Live Proportion',
     atelierTagline: 'Architectural Metalwork',
+    tourButton: 'Guide',
+    tour: {
+      skip: 'Skip',
+      prev: 'Back',
+      next: 'Next',
+      finish: 'Finish',
+      steps: [
+        {
+          title: 'Counter Categories',
+          description:
+            'Filter the showroom quickly across Reception desks, Retail counters, Executive desks, and Sculptural tables.',
+        },
+        {
+          title: 'Interactive 3D Stage',
+          description:
+            'Drag to rotate around the counter, scroll or pinch to zoom, and review the live piece title and exact dimensions here.',
+        },
+        {
+          title: 'Browse All 20 Models',
+          description:
+            'Search and compare every polygonal metal design. Click any card to load it instantly on the 3D stage.',
+        },
+        {
+          title: 'Resize Dimensions',
+          description:
+            'Adjust Width, Height, and Depth in centimeters, millimeters, or meters with a live isometric proportion preview.',
+        },
+        {
+          title: 'Add Person & Room',
+          description:
+            'Place a standing or seated person around the counter for real-world scale, or switch into 20 realistic office and retail rooms.',
+        },
+        {
+          title: 'Studio & LED Lighting',
+          description:
+            'Change between Dark Gallery and Warm Showroom lighting, adjust room brightness, or customize the integrated LED glow.',
+        },
+        {
+          title: 'Camera & Quick Switcher',
+          description:
+            'Flip through all 20 counters with Previous / Next, jump to Front or Side views, toggle dimension rulers, or reset the angle.',
+        },
+        {
+          title: 'Request a Custom Quote',
+          description:
+            'When your counter is ready, send us your exact dimensions and selected model for a tailored manufacturing quote.',
+        },
+      ],
+    },
   },
 };
 
@@ -2994,6 +3051,55 @@ const FA: TranslationSchema = {
     showPanel: 'باز کردن پنل',
     proportionGuide: 'پیش‌نمایش تناسبات',
     atelierTagline: 'سازه‌های معماری فلزی',
+    tourButton: 'راهنما',
+    tour: {
+      skip: 'رد شدن',
+      prev: 'قبلی',
+      next: 'بعدی',
+      finish: 'پایان',
+      steps: [
+        {
+          title: 'دسته‌بندی کانترها',
+          description:
+            'به‌سرعت میان میزهای پذیرش، کانترهای فروشگاهی، میزهای مدیریت و میزهای هندسی جابه‌جا شوید و مدل مناسب فضای خود را پیدا کنید.',
+        },
+        {
+          title: 'صحنه سه‌بعدی تعاملی',
+          description:
+            'با کشیدن ماوس یا لمس، دور کانتر بچرخید، با اسکرول بزرگ‌نمایی کنید و نام مدل همراه با ابعاد دقیق را اینجا ببینید.',
+        },
+        {
+          title: 'مشاهده همه ۲۰ مدل',
+          description:
+            'تمام مدل‌های فلزی چندضلعی را جستجو و مقایسه کنید. با کلیک روی هر کارت، مدل فوراً روی صحنه سه‌بعدی نمایش داده می‌شود.',
+        },
+        {
+          title: 'تغییر اندازه کانتر',
+          description:
+            'عرض، ارتفاع و عمق را با واحد سانتی‌متر، میلی‌متر یا متر تغییر دهید و پیش‌نمایش زنده تناسبات را هم‌زمان مشاهده کنید.',
+        },
+        {
+          title: 'افزودن شخص و اتاق',
+          description:
+            'یک مدل انسانی ایستاده یا نشسته برای درک مقیاس واقعی اضافه کنید یا کانتر را در یکی از ۲۰ محیط اداری و فروشگاهی قرار دهید.',
+        },
+        {
+          title: 'نورپردازی و LED',
+          description:
+            'حالت نور استودیو یا اتاق را تغییر دهید، روشنایی را تنظیم کنید و رنگ و شدت نور مخفی LED کانتر را شخصی‌سازی کنید.',
+        },
+        {
+          title: 'زاویه دوربین و جابه‌جایی سریع',
+          description:
+            'با دکمه‌های قبلی و بعدی بین مدل‌ها ورق بزنید، نمای روبه‌رو یا کناری را ببینید، خطوط اندازه را روشن کنید یا نما را بازنشانی نمایید.',
+        },
+        {
+          title: 'درخواست پیش‌فاکتور اختصاصی',
+          description:
+            'هر زمان طراحی دلخواهتان آماده شد، روی این دکمه بزنید تا ابعاد و مدل انتخابی برای استعلام قیمت ثبت شود.',
+        },
+      ],
+    },
   },
 };
 
@@ -4091,6 +4197,55 @@ const AR: TranslationSchema = {
     showPanel: 'فتح اللوحة',
     proportionGuide: 'معاينة التناسب',
     atelierTagline: 'أعمال معدنية معمارية',
+    tourButton: 'الدليل',
+    tour: {
+      skip: 'تخطي',
+      prev: 'السابق',
+      next: 'التالي',
+      finish: 'إنهاء',
+      steps: [
+        {
+          title: 'تصنيفات الكاونترات',
+          description:
+            'تصفح بسهولة بين مكاتب الاستقبال وكاونترات المتاجر والمكاتب التنفيذية والطاولات الهندسية.',
+        },
+        {
+          title: 'منصة العرض ثلاثية الأبعاد',
+          description:
+            'اسحب للتدوير حول الكاونتر ومرّر للتكبير، وشاهد اسم التصميم والأبعاد الدقيقة مباشرة هنا.',
+        },
+        {
+          title: 'تصفح جميع النماذج الـ 20',
+          description:
+            'ابحث وقارن بين جميع التصاميم المعدنية المضلعة، وانقر على أي بطاقة لعرضها فوراً.',
+        },
+        {
+          title: 'تغيير مقاس الكاونتر',
+          description:
+            'عدّل العرض والارتفاع والعمق بالسنتيمتر أو المليمتر أو المتر مع معاينة مباشرة للتناسب.',
+        },
+        {
+          title: 'إضافة شخص وغرفة',
+          description:
+            'أضف مجسماً بشرياً واقفاً أو جالساً لمقارنة الحجم الحقيقي، أو ضع الكاونتر داخل 20 غرفة واقعية.',
+        },
+        {
+          title: 'الإضاءة وشريط LED',
+          description:
+            'بدّل بين إضاءة المعرض الداكن أو الدافئ واضبط السطوع ولون وشدة إضاءة LED المدمجة.',
+        },
+        {
+          title: 'الكاميرا والتنقل السريع',
+          description:
+            'تنقل بين النماذج بالسابق والتالي، أو اعرض الواجهة الأمامية والجانبية وأظهر خطوط الأبعاد.',
+        },
+        {
+          title: 'طلب عرض سعر مخصص',
+          description:
+            'عندما يصبح تصميمك جاهزاً، أرسل النموذج والأبعاد المختارة للحصول على عرض سعر مخصص.',
+        },
+      ],
+    },
   },
 };
 

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { QuoteModal } from '@/src/components/configurator/QuoteModal';
 import { useTranslation } from '@/src/i18n/useTranslation';
@@ -12,14 +12,54 @@ import {
 } from './LuxuryIcons';
 import { PublicControlsPanel, PublicTabId } from './PublicControlsPanel';
 import { PublicHeader } from './PublicHeader';
+import { PublicTourGuide } from './PublicTourGuide';
 import { PublicViewport } from './PublicViewport';
+
+const TOUR_STORAGE_KEY = 'metal_sign_public_tour_seen_v1';
 
 export function PublicView() {
   const [activeTab, setActiveTab] = useState<PublicTabId>('models');
   const [activeCategory, setActiveCategory] = useState<PresetCategoryFilter>('All');
   const [desktopPanelOpen, setDesktopPanelOpen] = useState(true);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+  const [tourOpen, setTourOpen] = useState(false);
   const { t, isRtl } = useTranslation();
+
+  // Gently launch the interactive tour once for first-time visitors
+  useEffect(() => {
+    let seen = false;
+    try {
+      seen = localStorage.getItem(TOUR_STORAGE_KEY) === '1';
+    } catch {
+      seen = true;
+    }
+    if (seen) return;
+    const timer = window.setTimeout(() => setTourOpen(true), 650);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  const handleCloseTour = useCallback(() => {
+    setTourOpen(false);
+    try {
+      localStorage.setItem(TOUR_STORAGE_KEY, '1');
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  const handleStartTour = useCallback(() => {
+    setMobileSheetOpen(false);
+    setDesktopPanelOpen(true);
+    setActiveTab('models');
+    setTourOpen(true);
+  }, []);
+
+  const handleFocusTab = useCallback((tab: PublicTabId, openPanel: boolean) => {
+    setActiveTab(tab);
+    if (openPanel && typeof window !== 'undefined' && window.innerWidth >= 1024) {
+      setDesktopPanelOpen(true);
+    }
+  }, []);
 
   const tabs: Array<{
     id: PublicTabId;
@@ -68,6 +108,7 @@ export function PublicView() {
       <PublicHeader
         activeCategory={activeCategory}
         onSelectCategory={handleHeaderCategorySelect}
+        onStartTour={handleStartTour}
       />
 
       {/* Desktop (>=1024px) Floating Atelier Panel + Slim Vertical Icon Dock */}
@@ -120,6 +161,7 @@ export function PublicView() {
             return (
               <button
                 key={id}
+                data-tour={`tab-${id}`}
                 type="button"
                 onClick={() => handleDesktopTabClick(id)}
                 title={label}
@@ -178,6 +220,7 @@ export function PublicView() {
             return (
               <button
                 key={id}
+                data-tour={`tab-${id}`}
                 type="button"
                 onClick={() => handleMobileTabClick(id)}
                 className={`flex flex-col items-center justify-center gap-1 py-2 rounded-xl text-[10px] font-medium transition-colors ${
@@ -193,6 +236,13 @@ export function PublicView() {
           })}
         </div>
       </nav>
+
+      {/* Interactive Guided Spotlight Tour */}
+      <PublicTourGuide
+        open={tourOpen}
+        onClose={handleCloseTour}
+        onFocusTab={handleFocusTab}
+      />
 
       <QuoteModal />
     </div>

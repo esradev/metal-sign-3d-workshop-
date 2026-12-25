@@ -66,7 +66,7 @@ import {
 } from '@/src/types/technicalDrawing';
 
 const STORAGE_KEY = 'formwork_saved_designs_v1';
-const LANG_STORAGE_KEY = 'metal_sign_language_v1';
+const LANG_STORAGE_KEY = 'metal_sign_language_v2';
 const THEME_STORAGE_KEY = 'metal_sign_theme_v1';
 const TOUCH_HINT_KEY = 'metal_sign_touch_hint_v1';
 const APP_MODE_STORAGE_KEY = 'metal_sign_app_mode_v1';
@@ -139,8 +139,8 @@ function loadInitialLanguage(): AppLanguage {
   } catch {
     // Ignore storage access errors
   }
-  applyDocumentDirection('en');
-  return 'en';
+  applyDocumentDirection('fa');
+  return 'fa';
 }
 
 function loadInitialSavedDesigns(): SavedDesign[] {
