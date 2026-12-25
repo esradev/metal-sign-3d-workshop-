@@ -793,6 +793,12 @@ export interface TranslationSchema {
     openControls: string;
     closeControls: string;
     showingModels: string;
+    prevModel: string;
+    nextModel: string;
+    hidePanel: string;
+    showPanel: string;
+    proportionGuide: string;
+    atelierTagline: string;
   };
 }
 
@@ -1885,6 +1891,12 @@ const EN: TranslationSchema = {
     openControls: 'Customize',
     closeControls: 'Done',
     showingModels: '{shown} models',
+    prevModel: 'Previous model',
+    nextModel: 'Next model',
+    hidePanel: 'Collapse panel',
+    showPanel: 'Expand panel',
+    proportionGuide: 'Live Proportion',
+    atelierTagline: 'Architectural Metalwork',
   },
 };
 
@@ -2976,6 +2988,12 @@ const FA: TranslationSchema = {
     openControls: 'تنظیمات',
     closeControls: 'بستن',
     showingModels: '{shown} مدل',
+    prevModel: 'مدل قبلی',
+    nextModel: 'مدل بعدی',
+    hidePanel: 'بستن پنل',
+    showPanel: 'باز کردن پنل',
+    proportionGuide: 'پیش‌نمایش تناسبات',
+    atelierTagline: 'سازه‌های معماری فلزی',
   },
 };
 
@@ -4067,6 +4085,12 @@ const AR: TranslationSchema = {
     openControls: 'تخصيص',
     closeControls: 'تم',
     showingModels: '{shown} نموذج',
+    prevModel: 'النموذج السابق',
+    nextModel: 'النموذج التالي',
+    hidePanel: 'طي اللوحة',
+    showPanel: 'فتح اللوحة',
+    proportionGuide: 'معاينة التناسب',
+    atelierTagline: 'أعمال معدنية معمارية',
   },
 };
 
