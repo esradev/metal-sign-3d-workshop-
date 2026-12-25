@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base:"/metal-sign-3d-workshop-/",
     plugins: [
       react(),
       tailwindcss(),
